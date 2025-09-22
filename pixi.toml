@@ -6,9 +6,19 @@ platforms = ["linux-64"]
 version = "0.1.0"
 
 [tasks]
-extract_barcode = "python ./link_barcode_to_snp.py"
+snp_from_short = "perl ./get_snps_of_interest-illumina.pl"
+map_ont = "perl ./get_sam_file_ont.pl"
+summarize_short_snps = "perl ./compile_snp_short.pl toto"
+barcode_to_snp = "python ./link_barcode_to_snp.py"
+compile_alleles = "perl ./compile_alleles_by_sample.pl toto"
 
 [dependencies]
 pysam = ">=0.23.3,<0.24"
 python = ">=3.12"
 pandas = ">=2.3.2,<3"
+fastp = ">=1.0.1,<2"
+bbmap = ">=39.33,<40"
+minimap2 = ">=2.30,<3"
+samtools = ">=1.22.1,<2"
+bcftools = ">=1.22,<2"
+chopper = ">=0.11.0,<0.12"

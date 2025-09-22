@@ -8,6 +8,8 @@ reads
 results
 wdir
 extracted_barcodes
+oldies
+backup
 fastp*
 *toto*
 *test*

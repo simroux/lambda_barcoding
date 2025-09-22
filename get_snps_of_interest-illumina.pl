@@ -3,18 +3,14 @@ use strict;
 use autodie;
 use Getopt::Long;
 use Cwd;
-use Custom::Utils;
-# use Parallel::ForkManager;
 my $h=0;
 my $in_file="";
-my $bed_file="";
 my $ref_file="";
-GetOptions ('help' => \$h, 'h' => \$h, 'i=s'=>\$in_file, 'b=s'=>\$bed_file, 'r=s'=>\$ref_file);
-if ($h==1 || $in_file eq "" || $bed_file eq "" || $ref_file eq ""){ # If asked for help or did not set up any argument
+GetOptions ('help' => \$h, 'h' => \$h, 'i=s'=>\$in_file, 'r=s'=>\$ref_file);
+if ($h==1 || $in_file eq "" || $ref_file eq ""){ # If asked for help or did not set up any argument
     print "# Script to get snps of interest
 # Arguments :
 # -i: fastq file (to be trimmed) - from Illumina - we expect R1 here
-# -b: bed regions of interest
 # -r: fasta file of the reference genome
 ";
     die "\n";
@@ -59,7 +55,7 @@ if (-e $sam_file){
     print "\t".$sam_file." already here\n";
 }
 else{
-    &run_cmd("minimap2 -ax sr --MD -N 0 $ref_file $trimmed_bis -o $sam_file");
+    &run_cmd("minimap2 -ax sr --MD -N 20 --secondary=no $ref_file $trimmed_bis -o $sam_file");
 }
 
 ## Moving to another wdir for the actual mapping
@@ -78,11 +74,11 @@ if (!(-e $out_bam)){
 my $out_variants=$wdir.$id."_variants.vcf";
 print "\tcalling variants -> $out_variants\n";
 if (!(-e $out_variants)){
-    &run_cmd("bcftools mpileup -R $bed_file -d 10000 -f $ref_file $out_bam | bcftools call --ploidy 1 -v -m > $out_variants");
+    &run_cmd("bcftools mpileup -d 10000 -f $ref_file $out_bam | bcftools call --ploidy 1 -v -m > $out_variants");
 }
 
 ## Adding a bbmap processing as well
-
+$wdir="wdir/";
 my $sam_file=$wdir.$id.".bbmap.sam";
 print "Step 2 again - mapping this time with bbmap -> $sam_file\n";
 if (-e $sam_file){
@@ -104,65 +100,22 @@ if (!(-e $out_variants)){
 }
 
 
+sub run_cmd(){
+        my $cmd=$_[0];
+        if ($_[1] ne "veryquiet"){print "$cmd\n";}
+        if ($_[1] ne "dummy"){
+                my $out=`$cmd`;
+                if ($_[1] ne "quiet" && $_[1] ne "veryquiet"){
+                        if ($_[1] eq "stderr"){print STDERR "$out\n";}
+                        else{print "$out\n";}
+                }
+                return($out);
+        }
+        else{
+                print " ### dummy run\n";
+        }
+}
 
-# my %ref;
-# print "\t loading $bed_file\n";
-# open my $tsv,"<",$bed_file;
-# while(<$tsv>){
-#     chomp($_);
-#     my @tab=split("\t",$_);
-#     $ref{$tab[0]}{"start"}=$tab[1];
-#     $ref{$tab[0]}{"end"}=$tab[2];
-#     $ref{$tab[0]}{"length"}=$tab[2]-$tab[1]+1;
-# }
-# close $tsv;
-# print "\t loading $ref_file\n";
-# my $seq_ref="";
-# open my $fna,"<",$ref_file;
-# while(<$fna>){
-#     chomp($_);
-#     if ($_=~/^>/){}
-#     else{$seq_ref.=$_;}
-# }
-# close $fna;
-
-# foreach my $region (sort keys %ref){
-#     print ".. Processing $region\n";
-#     my $out_sam=$wdir.$id."_".$region.".sam";
-#     my $out_bam=$wdir.$id."_".$region."_sorted.bam";
-#     my $out_variants=$wdir.$id."_".$region."_variants.vcf";
-#     print "\tfiltering sam file -> $out_sam\n";
-#     if (!(-e $out_sam)){
-#         &filter_sam($sam_file,$out_sam,$ref{$region}{"start"},$ref{$region}{"end"});
-#     }
-#     print "\tsorting sam file -> $out_bam\n";
-#     if (!(-e $out_bam)){
-#         &run_cmd("samtools sort -o $out_bam $out_sam");
-#     }
-#     print "\tcalling variants -> $out_variants\n";
-#     if (!(-e $out_variants)){
-#         &run_cmd("bcftools mpileup -X illumina -d 10000 -f $ref_file $out_bam | bcftools call --ploidy 1 -v -m > $out_variants");
-#     }
-#     # print "\tpreparing the ref fasta -> $out_fasta\n";
-#     # if (!(-e $out_fasta)){
-#     #     open my $s1,">",$out_fasta;
-#     #     print $s1 ">".$region."\n";
-#     #     print $s1 substr($seq_ref,$ref{$region}{"start"}-1,$ref{$region}{"length"})."\n"; ## Note: -1 because Perl counts from 0
-#     #     close $s1;
-#     # }
-#     # print "\texporting an aligned fasta -> $out_aligned\n";
-#     # if (!(-e $out_aligned)){
-#     #     &run_cmd("gofasta sam toMultiAlign -s $out_sam --start ".$ref{$region}{"start"}." --end ".$ref{$region}{"end"}." -o $out_aligned");
-#     # }
-#     # print "\t calculating snps -> $out_snp\n";
-#     # if (!(-e $out_snp)){
-#     #     &run_cmd("gofasta snps -r $out_fasta -q $out_aligned -o $out_snp");
-#     # }
-#     # print "\t calculating snps summary -> $out_summary\n";
-#     # if (!(-e $out_summary)){
-#     #     &run_cmd("gofasta snps -r $out_fasta -q $out_aligned -o $out_summary --aggregate");
-#     # }
-# }
 
 
 sub filter_sam(){
