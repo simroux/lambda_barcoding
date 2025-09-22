@@ -1,0 +1,14 @@
+
+# pixi environments
+.pixi
+*.egg-info
+*.csv
+ref
+reads
+results
+wdir
+extracted_barcodes
+fastp*
+*toto*
+*test*
+*PROKKA*

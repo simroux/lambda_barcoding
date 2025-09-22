@@ -1,0 +1,9 @@
+library	sample	seq_tech	
+6343_001	T0	long
+7247_001	T14.D21	long
+7247_002	T14.D25	long
+7247_003	T14.D30	long
+7247_004_S285	T14.D21	short
+7247_005_S293	T14.D25	short
+7247_006_S294	T14.D30	short
+7328_001_S96	T0	short

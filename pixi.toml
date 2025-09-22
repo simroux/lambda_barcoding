@@ -1,0 +1,14 @@
+[workspace]
+authors = ["Simon Roux <siroux1@gmail.com>"]
+channels = ["conda-forge", "bioconda"]
+name = "lambda_barcoding"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+extract_barcode = "python ./link_barcode_to_snp.py"
+
+[dependencies]
+pysam = ">=0.23.3,<0.24"
+python = ">=3.12"
+pandas = ">=2.3.2,<3"

@@ -1,0 +1,40 @@
+## Short reads
+./extract_barcodes-sr-sam.pl -i wdir/7247_004_S285.sam
+./extract_barcodes-sr-sam.pl -i wdir/7247_005_S293.sam
+./extract_barcodes-sr-sam.pl -i wdir/7247_006_S294.sam
+./extract_barcodes-sr-sam.pl -i wdir/7328_001_S96.sam
+## Long reads
+# first samples
+./extract_barcodes-lr-sam.pl -i ../First_test_June2025/6343_001_PBC63263_pass_6343_1_ace01301_d6097a46_0.sam
+./extract_barcodes-lr-sam.pl -i ../First_test_June2025/6343_001_PBC63263_pass_6343_1_ace01301_d6097a46_1.sam
+./extract_barcodes-lr-sam.pl -i ../First_test_June2025/6343_001_PBC63263_pass_6343_1_ace01301_d6097a46_2.sam
+./extract_barcodes-lr-sam.pl -i ../First_test_June2025/6343_001_PBC63263_pass_6343_1_ace01301_d6097a46_3.sam
+./extract_barcodes-lr-sam.pl -i ../First_test_June2025/6343_001_PBC63263_pass_6343_1_ace01301_d6097a46_4.sam
+./extract_barcodes-lr-sam.pl -i ../First_test_June2025/6343_001_PBC63263_pass_6343_1_afd256e0_c899baaf_0.sam
+./extract_barcodes-lr-sam.pl -i ../First_test_June2025/6343_001_PBC63263_pass_6343_1_afd256e0_c899baaf_1.sam
+./extract_barcodes-lr-sam.pl -i ../First_test_June2025/6343_001_PBC63263_pass_6343_1_afd256e0_c899baaf_2.sam
+./extract_barcodes-lr-sam.pl -i ../First_test_June2025/6343_001_PBC63263_pass_6343_1_afd256e0_c899baaf_3.sam
+./extract_barcodes-lr-sam.pl -i ../First_test_June2025/6343_001_PBC63263_pass_6343_1_afd256e0_c899baaf_4.sam
+./extract_barcodes-lr-sam.pl -i ../First_test_June2025/6343_001_PBC63263_pass_6343_1_afd256e0_c899baaf_5.sam
+# second samples
+./extract_barcodes-lr-sam.pl -i wdir/7247_001_PBE94906_pass_7247_1_2346f344_f2ddec97_0.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_001_PBE94906_pass_7247_1_2346f344_f2ddec97_1.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_001_PBE94906_pass_7247_1_2346f344_f2ddec97_2.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_001_PBE94906_pass_7247_1_2346f344_f2ddec97_3.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_001_PBE94906_pass_7247_1_2346f344_f2ddec97_4.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_001_PBE94906_pass_7247_1_2346f344_f2ddec97_5.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_002_PBE94906_pass_7247_2_2346f344_f2ddec97_0.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_002_PBE94906_pass_7247_2_2346f344_f2ddec97_1.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_002_PBE94906_pass_7247_2_2346f344_f2ddec97_2.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_002_PBE94906_pass_7247_2_2346f344_f2ddec97_3.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_002_PBE94906_pass_7247_2_2346f344_f2ddec97_4.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_002_PBE94906_pass_7247_2_2346f344_f2ddec97_5.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_003_PBE94906_pass_7247_3_2346f344_f2ddec97_0.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_003_PBE94906_pass_7247_3_2346f344_f2ddec97_1.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_003_PBE94906_pass_7247_3_2346f344_f2ddec97_2.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_003_PBE94906_pass_7247_3_2346f344_f2ddec97_3.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_003_PBE94906_pass_7247_3_2346f344_f2ddec97_4.sam
+./extract_barcodes-lr-sam.pl -i wdir/7247_003_PBE94906_pass_7247_3_2346f344_f2ddec97_5.sam
+
+## Compile a big table
+./compile_all_barcodes.pl toto
